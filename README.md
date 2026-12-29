@@ -17,6 +17,12 @@ The project has two development stages:
 
 The project also includes a separate interactive dashboard in `dashboard.py`.
 
+### Live Dashboard
+
+**Explore the interactive dashboard online:** [Open COVID-19 Country Dashboard](https://covid-19-data-analysis-24tg.onrender.com/)
+
+The dashboard is publicly accessible. On Render's free instance, it may take around a minute to wake up after a period of inactivity.
+
 ## Dataset
 
 The CSV file is stored at:
