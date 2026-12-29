@@ -136,7 +136,7 @@ The notebook contains logic to locate the CSV locally or clone this public repos
    Windows:
 
    ```bash
-   .venv\\Scripts\\activate
+   .venv\Scripts\activate
    ```
 
    macOS/Linux:
