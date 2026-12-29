@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -28,6 +29,7 @@ if not countries:
 default_country = "Afghanistan" if "Afghanistan" in countries else countries[0]
 
 app = Dash(__name__)
+server = app.server
 app.title = "COVID-19 Country Dashboard"
 
 app.layout = html.Div(
@@ -89,4 +91,8 @@ def update_graphs(selected_country):
 
 
 if __name__ == "__main__":
-    app.run(debug=False, port=8060)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 8060)),
+        debug=False,
+    )
