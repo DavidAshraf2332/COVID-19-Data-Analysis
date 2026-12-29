@@ -96,6 +96,20 @@ http://127.0.0.1:8060
 
 Stop the server with `Ctrl + C`.
 
+### Deploy online with Render
+
+This repository includes a `render.yaml` Blueprint and a production WSGI server configuration.
+
+1. Sign in to [Render](https://render.com/) using your GitHub account.
+2. In the Render dashboard, choose **New +** → **Blueprint**.
+3. Select the `DavidAshraf2332/COVID-19-Data-Analysis` repository and its `main` branch.
+4. Render will detect `render.yaml`. Review the service settings and choose **Apply**.
+5. Wait for the first deployment to finish, then open the public `.onrender.com` URL shown on the service page.
+
+The deployment starts the Dash application with Gunicorn and uses Render's assigned `PORT`. The dataset is read from the repository's `Data/` directory.
+
+**Free-instance note:** Render's free web services may spin down after a period without traffic. The first request after a spin-down can take some time to respond. Check Render's current plan details before deploying.
+
 ## Repository structure
 
 ```text
