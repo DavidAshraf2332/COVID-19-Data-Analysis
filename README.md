@@ -40,7 +40,7 @@ It contains 49,068 records and 10 fields.
 
 The dataset contains both country-level and province/state-level records. Missing values in `Province/State` are expected for observations reported at the country level, so the updated analysis retains this column rather than dropping it.
 
-**Data provenance note:** the CSV is included in this repository, but the original upstream download URL and its license/redistribution terms are not documented in the existing project files. These should be confirmed from the dataset's original publisher before redistribution or reuse.
+**Data source and attribution:** the filename and structure match the cleaned COVID-19 dataset distributed in [imdevskp/covid_19_jhu_data_web_scrap_and_cleaning](https://github.com/imdevskp/covid_19_jhu_data_web_scrap_and_cleaning), whose project documentation identifies JHU CSSE and Worldometer as source datasets. The underlying [JHU CSSE COVID-19 repository](https://github.com/CSSEGISandData/COVID-19) states that its data is licensed under **CC BY 4.0** and requests attribution to the COVID-19 Data Repository by JHU CSSE. Because this repository contains a cleaned/derived CSV, users should also review the intermediary project's documentation and confirm its terms before redistributing that exact file.
 
 ## Notebook: original work and updates
 
