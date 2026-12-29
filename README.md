@@ -120,11 +120,17 @@ The deployment starts the Dash application with Gunicorn and uses Render's assig
 
 ```text
 COVID-19-Data-Analysis/
+├── .github/
+│   └── workflows/
+│       └── validate.yml
 ├── Data/
 │   └── covid_19_clean_complete.csv
 ├── Notebooks/
 │   └── covid_19_data_analysis.ipynb
+├── scripts/
+│   └── check_project.py
 ├── dashboard.py
+├── render.yaml
 ├── requirements.txt
 ├── .gitignore
 └── README.md
