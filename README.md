@@ -1,52 +1,29 @@
 # COVID-19 Data Analysis
 
-An exploratory data analysis project that examines the global spread of COVID-19 using historical country- and province-level records. The project uses Python for data cleaning, exploration, aggregation, and visualization, and includes a separate interactive dashboard built with Dash.
+An exploratory data-analysis project using historical COVID-19 records from 22 January 2020 to 27 July 2020. The repository contains the original notebook analysis, a clearly separated improved analysis, and an interactive Dash dashboard.
 
-> **Dataset period:** 22 January 2020 – 27 July 2020  
-> **Dataset size:** 49,068 records across 10 columns  
-> **Main tools:** Python, Pandas, NumPy, Matplotlib, Seaborn, Plotly, and Dash
-
-## Table of contents
-
-- [Project overview](#project-overview)
-- [Objectives](#objectives)
-- [Dataset](#dataset)
-- [Analysis and visualizations](#analysis-and-visualizations)
-- [Interactive dashboard](#interactive-dashboard)
-- [Repository structure](#repository-structure)
-- [Getting started](#getting-started)
-- [Technologies](#technologies)
-- [Interpretation notes and limitations](#interpretation-notes-and-limitations)
-- [Future improvements](#future-improvements)
-- [Author](#author)
+> **Dataset:** 49,068 records · 10 columns  
+> **Period covered:** 22 January 2020 – 27 July 2020  
+> **Main tools:** Python, Pandas, NumPy, Matplotlib, Seaborn, Plotly, Dash, and Jupyter
 
 ## Project overview
 
-This project explores a historical global COVID-19 dataset to understand how reported cases, deaths, and recoveries varied across countries and over time.
+This project explores reported COVID-19 cases, deaths, recoveries, and their changes across countries, WHO regions, and time.
 
-The work is organized into two parts:
+The project has two development stages:
 
-1. **Exploratory analysis:** a Jupyter Notebook that inspects the data, checks data quality, performs aggregations, and creates visualizations.
-2. **Interactive dashboard:** a standalone Dash application that lets users select a country and explore its daily confirmed cases, deaths, and recoveries.
+- **ORIGINAL:** the initial exploratory analysis is preserved in the notebook. Its original code and charts are retained so the development history remains visible.
+- **UPDATE:** a new analysis section was added after the original work. It corrects the aggregation and interpretation issues while keeping the original cells unchanged. Updated code uses separate variables (such as `df_update` and `country_daily_update`) so it does not overwrite the original analysis.
 
-The analysis is intended for learning and demonstrating practical data-analysis skills. It is not a real-time COVID-19 tracker.
-
-## Objectives
-
-- Inspect the dataset structure and understand its variables.
-- Examine missing values and duplicate records.
-- Explore the distribution of reported COVID-19 records across WHO regions and countries.
-- Analyze how confirmed cases, deaths, and recoveries change over the reporting period.
-- Create visual summaries that make patterns and comparisons easier to explore.
-- Build a simple interactive dashboard for country-level time-series exploration.
+The project also includes a separate interactive dashboard in `dashboard.py`.
 
 ## Dataset
 
-The project uses the **COVID-19 Clean Complete** dataset stored at:
+The CSV file is stored at:
 
 `Data/covid_19_clean_complete.csv`
 
-It contains 49,068 records and 10 fields covering the period from 22 January 2020 through 27 July 2020.
+It contains 49,068 records and 10 fields.
 
 | Column | Description |
 |---|---|
@@ -61,50 +38,63 @@ It contains 49,068 records and 10 fields covering the period from 22 January 202
 | `Active` | Reported active cases |
 | `WHO Region` | World Health Organization region |
 
-The source data includes both country-level and province/state-level observations. This matters when calculating country totals: province/state records need to be aggregated appropriately to avoid treating each subregion as a separate country.
+The dataset contains both country-level and province/state-level records. Missing values in `Province/State` are expected for observations reported at the country level, so the updated analysis retains this column rather than dropping it.
 
-## Analysis and visualizations
+**Data provenance note:** the CSV is included in this repository, but the original upstream download URL and its license/redistribution terms are not documented in the existing project files. These should be confirmed from the dataset's original publisher before redistribution or reuse.
 
-The notebook, `Notebooks/covid_19_data_analysis.ipynb`, follows an exploratory workflow that includes:
+## Notebook: original work and updates
 
-1. **Data loading and inspection** — reading the CSV and reviewing the dataset's dimensions, columns, and sample records.
-2. **Data quality checks** — examining missing values and duplicate records.
-3. **Regional exploration** — visualizing the distribution of records across WHO regions.
-4. **Date-based analysis** — converting reporting dates and examining trends over time.
-5. **Country comparison** — exploring country-level records, including a comparison focused on European countries.
-6. **Visual exploration** — creating charts, including a bubble chart, to make comparisons and patterns easier to inspect.
+Open `Notebooks/covid_19_data_analysis.ipynb` to review both stages.
 
-The notebook is the primary place to review the full analysis and the code behind each visualization.
+### ORIGINAL — preserved
+
+The original section keeps the initial workflow and visualizations. It is preserved as a record of the first version, including the original row-count charts and the original monthly cumulative-deaths calculation.
+
+These original calculations have important limitations:
+
+- Counting rows by WHO region or country does not measure the number of cases or deaths.
+- Sorting individual province/state rows can make one country appear multiple times.
+- Summing daily cumulative deaths repeatedly counts deaths already included in previous days.
+
+### UPDATE — improved analysis
+
+The updated section addresses those limitations without replacing the original cells:
+
+1. **Preserves the raw geographic detail:** reloads the CSV into a separate DataFrame and keeps `Province/State`.
+2. **Aggregates correctly:** combines province/state observations by country and reporting date before country-level comparisons.
+3. **WHO regional comparison:** compares each region's share of the latest reported confirmed cases, deaths, and recoveries instead of counting rows.
+4. **Top 5 Europe comparison:** ranks European countries by cumulative confirmed cases on the latest reporting date in the dataset.
+5. **Monthly new cases and deaths:** calculates changes between consecutive daily cumulative reports, then sums those changes by month.
+6. **Corrected bubble chart:** uses one latest-date aggregated value per country, so the top countries are not distorted by multiple province/state rows.
+
+The updated monthly changes can include negative values when the source data contains reporting corrections. Such corrections are retained rather than silently removed.
 
 ## Interactive dashboard
 
-The repository also includes `dashboard.py`, a separate Dash application.
+The standalone Dash application lets users select a country and explore three time series:
 
-The dashboard provides:
+- Cumulative confirmed cases
+- Cumulative reported deaths
+- Cumulative reported recoveries
 
-- A country selector.
-- A daily confirmed-cases time series.
-- A daily deaths time series.
-- A daily recoveries time series.
-
-Before plotting, the dashboard combines province/state records into a daily country-level total. This allows the selected country's time series to represent the country as a whole rather than an individual province or state.
+**UPDATE:** the dashboard aggregates province/state rows into daily country totals, sorts dates chronologically, clarifies the chart labels, and handles invalid country selections safely.
 
 ### Run the dashboard
 
-From the repository root, install the dependencies and run:
+From the repository root:
 
 ```bash
 pip install -r requirements.txt
 python dashboard.py
 ```
 
-Then visit:
+Open:
 
 ```text
 http://127.0.0.1:8060
 ```
 
-Stop the application with `Ctrl + C` in the terminal.
+Stop the server with `Ctrl + C`.
 
 ## Repository structure
 
@@ -116,18 +106,19 @@ COVID-19-Data-Analysis/
 │   └── covid_19_data_analysis.ipynb
 ├── dashboard.py
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
 ## Getting started
 
-### Option 1: Open the notebook in Google Colab
+### Google Colab
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DavidAshraf2332/COVID-19-Data-Analysis/blob/main/Notebooks/covid_19_data_analysis.ipynb)
 
-The notebook includes logic to locate the CSV locally or clone this public repository when opened directly in Google Colab. The repository must remain public for the direct Colab link and automatic repository access to work.
+The notebook contains logic to locate the CSV locally or clone this public repository when opened directly in Google Colab.
 
-### Option 2: Run locally
+### Run locally
 
 1. Clone the repository:
 
@@ -136,69 +127,66 @@ The notebook includes logic to locate the CSV locally or clone this public repos
    cd COVID-19-Data-Analysis
    ```
 
-2. (Recommended) Create and activate a virtual environment:
+2. Create and activate a virtual environment (recommended):
 
    ```bash
    python -m venv .venv
    ```
 
-   On Windows:
+   Windows:
 
    ```bash
    .venv\\Scripts\\activate
    ```
 
-   On macOS/Linux:
+   macOS/Linux:
 
    ```bash
    source .venv/bin/activate
    ```
 
-3. Install the required packages:
+3. Install dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. Launch Jupyter:
+4. Start Jupyter:
 
    ```bash
    jupyter notebook
    ```
 
-5. Open `Notebooks/covid_19_data_analysis.ipynb` and run the notebook cells.
+5. Open `Notebooks/covid_19_data_analysis.ipynb` and run the cells from top to bottom.
 
 ## Technologies
 
 | Technology | Purpose |
 |---|---|
 | Python | Main programming language |
-| Pandas | Data loading, cleaning, and manipulation |
+| Pandas | Data loading, cleaning, aggregation, and analysis |
 | NumPy | Numerical operations |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
+| Matplotlib | Static visualizations |
+| Seaborn | Statistical visualization styling |
 | Plotly | Interactive visualizations |
 | Dash | Interactive web dashboard |
 | Jupyter Notebook | Exploratory analysis and documentation |
-| Google Colab | Optional cloud-based notebook environment |
+| Google Colab | Optional cloud notebook environment |
 
-## Interpretation notes and limitations
+## Interpretation and limitations
 
-- **Historical data:** the dataset ends on 27 July 2020. It does not represent current COVID-19 conditions.
-- **Cumulative measures:** confirmed cases and deaths are reported as cumulative values. A sum of daily cumulative death counts is not the number of new deaths during a month.
-- **Record counts:** the WHO-region and Europe charts in the notebook count dataset records. They should not be interpreted as each region's share of total deaths or total cases.
-- **Geographic granularity:** some countries have multiple province/state records. Country-level comparisons should aggregate these records at the appropriate date.
-- **Reporting quality:** the dataset may contain missing values, reporting differences, revisions, and unusual values inherited from the original source.
-- **Not medical advice:** this project is an educational data-analysis exercise, not a clinical or public-health decision tool.
+- This is historical data ending on 27 July 2020, not a live COVID-19 tracker.
+- Confirmed cases, deaths, and recoveries are cumulative measures in the source dataset.
+- Monthly new counts are calculated as changes in cumulative reports; reporting revisions may result in negative changes.
+- The analysis describes reported data and may reflect differences in testing, reporting practices, and later corrections.
+- The project is educational and is not a medical or public-health decision tool.
 
 ## Future improvements
 
-Potential next steps for the project include:
-
-- Add a clearly defined analysis of monthly new cases and new deaths using differences between consecutive cumulative reports.
-- Improve country-level comparisons by using each country's latest available reporting date.
-- Add dashboard filters for date ranges and additional indicators.
-- Include selected charts or screenshots in this README to make the results easier to preview.
+- Verify and document the dataset's original publisher, source URL, and license.
+- Add automated tests for aggregation and monthly-change calculations.
+- Add date-range filters and additional indicators to the dashboard.
+- Add selected notebook charts or screenshots to make the results easier to preview.
 
 ## Author
 
