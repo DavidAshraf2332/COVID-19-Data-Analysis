@@ -1,0 +1,1 @@
+Open `covid19_analysis.ipynb` after placing the CSV in `data/covid_19_clean_complete.csv`. The notebook includes data quality checks, country/date aggregation, global trends, latest-date rankings, WHO-region comparisons, and daily reported changes.
