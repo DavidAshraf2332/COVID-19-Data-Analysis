@@ -1,11 +1,13 @@
 """Lightweight integrity and smoke tests for the COVID-19 project."""
 import ast
 import csv
+import sys
 from pathlib import Path
 
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 DATA = ROOT / "Data" / "covid_19_clean_complete.csv"
 NOTEBOOK = ROOT / "Notebooks" / "covid_19_data_analysis.ipynb"
 DASHBOARD = ROOT / "dashboard.py"
